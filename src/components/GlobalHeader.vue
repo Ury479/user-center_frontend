@@ -1,18 +1,32 @@
 <template>
-  <!--  控制整体样式-->
   <div id="globalHeader">
-    <a-menu v-model:selectedKeys="current" mode="horizontal" :items="items" />
-  </div>
-  <!--标题栏  -->
-  <div class="title-bar">
-    <img class="logo" src="../assets/logo.png" alt="logo" />
-    <div class="title">鱼皮用户中心项目</div>
-  </div>
-  <!--展示用户登录状态 -->
-  <div class="user-login-status">
-    <a-button type="primary" href="/user/login">登录</a-button>
+    <!-- 引入栅格布局   -->
+    <a-row :wrap="false">
+      <a-col flex="200px">
+        <!-- 图片和标题       -->
+        <div class="title-bar">
+          <img class="logo" src="../assets/logo.png" alt="logo" />
+          <div class="title">鱼皮用户中心</div>
+        </div>
+      </a-col>
+      <a-col flex="auto">
+        <!--内容条  -->
+        <a-menu
+          v-model:selectedKeys="current"
+          mode="horizontal"
+          :items="items"
+        />
+      </a-col>
+      <a-col flex="80px">
+        <!-- 登录状态条       -->
+        <div class="user-login-status">
+          <a-button type="primary" href="/user/login">登录</a-button>
+        </div>
+      </a-col>
+    </a-row>
   </div>
 </template>
+
 <script lang="ts" setup>
 import { h, ref } from "vue";
 import { CrownOutlined, HomeOutlined } from "@ant-design/icons-vue";
@@ -53,9 +67,10 @@ const items = ref<MenuProps["items"]>([
   },
 ]);
 </script>
+
 <style scoped>
-/* 标题栏样式 */
 .title-bar {
+  /* 标题栏样式 */
   display: flex;
   align-items: center;
 }
