@@ -33,6 +33,7 @@ import { h, ref } from "vue";
 import { CrownOutlined, HomeOutlined } from "@ant-design/icons-vue";
 import { MenuProps } from "ant-design-vue";
 import { useRouter } from "vue-router";
+import * as path from "node:path";
 // 引入路由组件
 const router = useRouter();
 
@@ -45,6 +46,10 @@ const doMenuClick = ({ key }: { key: string }) => {
 };
 
 const current = ref<string[]>(["home"]);
+router.afterEach((to, from, failure) => {
+  current.value = [to.path];
+});
+
 const items = ref<MenuProps["items"]>([
   {
     key: "/",
