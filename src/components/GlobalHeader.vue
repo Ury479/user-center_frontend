@@ -15,6 +15,7 @@
           v-model:selectedKeys="current"
           mode="horizontal"
           :items="items"
+          @click="doMenuClick"
         />
       </a-col>
       <a-col flex="80px">
@@ -31,6 +32,17 @@
 import { h, ref } from "vue";
 import { CrownOutlined, HomeOutlined } from "@ant-design/icons-vue";
 import { MenuProps } from "ant-design-vue";
+import { useRouter } from "vue-router";
+// 引入路由组件
+const router = useRouter();
+
+// 引入 ant design vue 点击事件效果
+const doMenuClick = ({ key }: { key: string }) => {
+  // 路由跳转
+  router.push({
+    path: key,
+  });
+};
 
 const current = ref<string[]>(["home"]);
 const items = ref<MenuProps["items"]>([

@@ -11,34 +11,29 @@ import UserManagePage from "@/pages/admin/UserManagePage.vue";
 const routes: Array<RouteRecordRaw> = [
   {
     path: "/",
-    name: "Home",
+    name: "home",
     component: HomeView,
   },
   {
-    path: "/about",
-    name: "About",
-    component: AboutView,
+    path: "/user/login",
+    name: "userLogin",
+    component: HomeView,
   },
-  // {
-  //   path: "/user/login",
-  //   name: "UserLogin",
-  //   component: UserLoginPage,
-  // },
-  // {
-  //   path: "/user/register",
-  //   name: "UserRegister",
-  //   component: UserRegisterPage,
-  // },
-  // {
-  //   path: "/admin/user-manage",
-  //   name: "UserManage",
-  //   component: UserManagePage,
-  // },
-  // {
-  //   path: "/:pathMatch(.*)*",
-  //   name: "NotFound",
-  //   component: () => import("@/components/NotFound.vue"),
-  // },
+  {
+    path: "/user/register",
+    name: "userRegister",
+    component: HomeView,
+  },
+  {
+    path: "/admin/userManage",
+    name: "adminUserManage",
+    component: HomeView,
+  },
+  {
+    path: "",
+    name: "",
+    component: HomeView,
+  },
 ];
 
 // 创建路由实例
