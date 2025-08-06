@@ -5,7 +5,8 @@
   "scripts": {
     "serve": "vue-cli-service serve",
     "build": "vue-cli-service build",
-    "lint": "vue-cli-service lint"
+    "lint": "vue-cli-service lint",
+    "mock": "json-server --watch mock/db.json --port 3000"
   },
   "dependencies": {
     "@ant-design/icons-vue": "^7.0.1",
@@ -30,6 +31,7 @@
     "eslint-plugin-prettier": "4.2.5",
     "eslint-plugin-vue": "^8.0.3",
     "husky": "^9.1.7",
+    "json-server": "^1.0.0-beta.3",
     "lint-staged": "^16.1.4",
     "prettier": "2.8.8",
     "sass": "^1.32.7",

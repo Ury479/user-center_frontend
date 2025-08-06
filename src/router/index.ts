@@ -6,34 +6,35 @@ import AboutView from "@/views/AboutView.vue";
 import UserLoginPage from "@/pages/user/UserLoginPage.vue";
 import UserRegisterPage from "@/pages/user/UserRegisterPage.vue";
 import UserManagePage from "@/pages/admin/UserManagePage.vue";
+import HomePage from "@/pages/HomePage.vue";
 
 // 定义路由规则
 const routes: Array<RouteRecordRaw> = [
   {
     path: "/",
     name: "home",
-    component: HomeView,
+    component: HomePage,
   },
   {
     path: "/user/login",
     name: "userLogin",
-    component: HomeView,
+    component: UserLoginPage,
   },
   {
     path: "/user/register",
     name: "userRegister",
-    component: HomeView,
+    component: UserRegisterPage,
   },
   {
     path: "/admin/userManage",
     name: "adminUserManage",
-    component: HomeView,
+    component: UserManagePage,
   },
-  {
-    path: "",
-    name: "",
-    component: HomeView,
-  },
+  // {
+  //   path: "", //组件路径
+  //   name: "", //组件 id
+  //   component: HomeView, //具体组件名
+  // },
 ];
 
 // 创建路由实例

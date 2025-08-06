@@ -21,7 +21,13 @@
       <a-col flex="80px">
         <!-- 登录状态条       -->
         <div class="user-login-status">
-          <a-button type="primary" href="/user/login">登录</a-button>
+          <!-- AI 优化部分 -->
+          <div v-if="loginUserStore.loginUser?.id">
+            {{ loginUserStore.loginUser?.username || "无名" }}
+          </div>
+          <div v-else>
+            <a-button type="primary" href="/user/login">登录</a-button>
+          </div>
         </div>
       </a-col>
     </a-row>
@@ -29,13 +35,20 @@
 </template>
 
 <script lang="ts" setup>
-import { h, ref } from "vue";
+import { h, onMounted, ref } from "vue";
 import { CrownOutlined, HomeOutlined } from "@ant-design/icons-vue";
 import { MenuProps } from "ant-design-vue";
 import { useRouter } from "vue-router";
-import * as path from "node:path";
+import { useLoginUserStore } from "@/store/userLoginStore";
+// import * as path from "node:path";
 // 引入路由组件
 const router = useRouter();
+//用户状态更新
+const loginUserStore = useLoginUserStore();
+//在生命周期中调用方法
+onMounted(() => {
+  loginUserStore.fetchLoginUser();
+});
 
 // 引入 ant design vue 点击事件效果
 const doMenuClick = ({ key }: { key: string }) => {
