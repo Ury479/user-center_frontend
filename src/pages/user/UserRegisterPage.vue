@@ -56,36 +56,33 @@
   </div>
 </template>
 
-<script setup lang="ts">
-import { reactive } from "vue";
-import { message } from "ant-design-vue";
-import { userRegister } from "@/user";
-import router from "@/router";
+<script lang="ts">
+import { defineComponent, reactive } from "vue";
 
-const form = reactive({
-  userAccount: "",
-  userPassword: "",
-  checkPassword: "",
-  planetCode: "",
-});
-
-const handleSubmit = async () => {
-  // 可以增加一些前端校验
-  if (form.checkPassword !== form.userPassword) {
-    message.error("二次输入的密码不一致");
-    return;
-  }
-  const res = await userRegister(form);
-  // 注册成功，跳转到登录页面
-  if (res.data.code === 0 && res.data.data) {
-    message.success("注册成功");
-    router.push({
-      path: "/user/login",
-      replace: true,
+interface FormState {
+  username: string;
+  password: string;
+  remember: boolean;
+}
+export default defineComponent({
+  setup() {
+    const formState = reactive<FormState>({
+      username: "",
+      password: "",
+      remember: true,
     });
-  } else {
-    message.error("注册失败，" + res.data.description);
-  }
-};
+    const onFinish = (values: any) => {
+      console.log("Success:", values);
+    };
 
+    const onFinishFailed = (errorInfo: any) => {
+      console.log("Failed:", errorInfo);
+    };
+    return {
+      formState,
+      onFinish,
+      onFinishFailed,
+    };
+  },
+});
 </script>

@@ -49,6 +49,7 @@ export const useLoginUserStore = defineStore("loginUser", () => {
     loginUser.value = newLoginUser;
   }
 
+  // 返回fetchLoginUser
   return {
     loginUser,
     setLoginUser,

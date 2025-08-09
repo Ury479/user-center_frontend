@@ -1,5 +1,3 @@
-<script setup lang="ts"></script>
-
 <template>
   <div id="userLoginPage">
     <h2 class="title">用户登录</h2>
@@ -42,12 +40,15 @@
 import { reactive } from "vue";
 import { useRouter } from "vue-router";
 import { message } from "ant-design-vue";
+import { userLogin } from "@/user";
 import { useLoginUserStore } from "@/store/userLoginStore";
 
-/**
- * 表单信息
- */
-const form = reactive({
+interface FormState {
+  userAccount: string;
+  userPassword: string;
+}
+
+const form = reactive<FormState>({
   userAccount: "",
   userPassword: "",
 });
@@ -55,42 +56,26 @@ const form = reactive({
 const router = useRouter();
 const loginUserStore = useLoginUserStore();
 
-/**
- * 提交表单
- * @param data
- */
 const handleSubmit = async () => {
-  // eslint-disable-next-line no-undef
   const res = await userLogin(form);
-  // 登录成功，跳转到主页
-  if (res.data.code === 0 && res.data.data) {
-    await loginUserStore.fetchLoginUser();
+  if (res?.data?.code === 0 && res?.data?.data) {
+    if (typeof (loginUserStore as any).fetchLoginUser === "function") {
+      await (loginUserStore as any).fetchLoginUser();
+    } else if (typeof (loginUserStore as any).setLoginUser === "function") {
+      (loginUserStore as any).setLoginUser(res.data.data);
+    }
     message.success("登录成功");
-    router.push({
-      path: "/",
-      replace: true,
-    });
+    router.push({ path: "/", replace: true });
   } else {
-    message.error("登录失败");
+    message.error(res?.data?.message || "登录失败");
   }
 };
 </script>
 
 <style scoped>
-.user-login-page {
-  max-width: 400px;
+#userLoginPage {
   margin: 0 auto;
-  padding: 32px;
-  background: #fff;
-  border-radius: 8px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-}
-.title {
-  font-size: 24px;
   text-align: center;
-  margin-bottom: 24px;
-}
-.form {
-  margin-top: 20px;
+  margin-bottom: 16px;
 }
 </style>
