@@ -58,30 +58,61 @@
 
 <script lang="ts">
 import { defineComponent, reactive } from "vue";
+import { useRouter } from "vue-router";
+import { message } from "ant-design-vue";
+// TODO: 根据你实际的 API 文件路径调整这一行
+import { userRegister } from "@/user";
 
+const router = useRouter();
+
+/**
+ * Form data structure
+ */
 interface FormState {
-  username: string;
-  password: string;
-  remember: boolean;
+  userAccount: string;
+  userPassword: string;
+  checkPassword: string;
+  planetCode: string;
 }
+
 export default defineComponent({
+  name: "UserRegisterPage",
   setup() {
-    const formState = reactive<FormState>({
-      username: "",
-      password: "",
-      remember: true,
+    // create router instance
+    const router = useRouter();
+
+    // reactive form object
+    const form = reactive<FormState>({
+      userAccount: "",
+      userPassword: "",
+      checkPassword: "",
+      planetCode: "",
     });
-    const onFinish = (values: any) => {
-      console.log("Success:", values);
+
+    /**
+     * Handle form submit
+     */
+    const handleSubmit = async () => {
+      try {
+        // send form data to backend
+        const id = await userRegister(form);
+
+        if (typeof id === "number" && id > 0) {
+          message.success("注册成功，请登录");
+          router.push({ path: "/user/login" });
+        } else {
+          message.error("注册失败，请检查账号是否已存在");
+        }
+      } catch (error) {
+        console.error("register error", error);
+        message.error("注册失败");
+      }
     };
 
-    const onFinishFailed = (errorInfo: any) => {
-      console.log("Failed:", errorInfo);
-    };
+    // expose to template
     return {
-      formState,
-      onFinish,
-      onFinishFailed,
+      form,
+      handleSubmit,
     };
   },
 });

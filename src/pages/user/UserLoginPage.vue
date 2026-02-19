@@ -57,17 +57,22 @@ const router = useRouter();
 const loginUserStore = useLoginUserStore();
 
 const handleSubmit = async () => {
-  const res = await userLogin(form);
-  if (res?.data?.code === 0 && res?.data?.data) {
-    if (typeof (loginUserStore as any).fetchLoginUser === "function") {
-      await (loginUserStore as any).fetchLoginUser();
-    } else if (typeof (loginUserStore as any).setLoginUser === "function") {
-      (loginUserStore as any).setLoginUser(res.data.data);
+  try {
+    const user = await userLogin(form);
+
+    if (user && user.id) {
+      // Update store: either refetch from /user/current or set directly
+      await loginUserStore.fetchLoginUser();
+      // Or: loginUserStore.setLoginUser(user);
+
+      message.success("登录成功");
+      router.push({ path: "/", replace: true });
+    } else {
+      message.error("账号或密码错误");
     }
-    message.success("登录成功");
-    router.push({ path: "/", replace: true });
-  } else {
-    message.error(res?.data?.message || "登录失败");
+  } catch (e) {
+    console.error("login error", e);
+    message.error("登录失败");
   }
 };
 </script>

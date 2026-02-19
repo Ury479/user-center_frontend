@@ -1,78 +1,90 @@
 import myAxios from "@/request";
 
-// 统一整理 API 接口
+/**
+ * 后端返回的用户信息结构
+ */
+export interface CurrentUser {
+  id: number;
+  userAccount: string;
+  username: string;
+  avatarUrl: string;
+  userRole: number;
+  createTime: string;
+}
+
+/**
+ * Login request payload
+ */
+export interface UserLoginRequest {
+  userAccount: string;
+  userPassword: string;
+}
+
+/**
+ * Register request payload
+ */
+export interface UserRegisterRequest {
+  userAccount: string;
+  userPassword: string;
+  checkPassword: string;
+  planetCode: string;
+}
+
 /**
  * 用户注册
- * @param params
+ * 后端返回 BaseResponse<Long>，axios 已解包成 Long → number
  */
-export const userRegister = async (params: any) => {
-  return myAxios.request({
-    url: "/api/user/register",
-    method: "POST",
-    data: params,
-  });
-};
+export async function userRegister(data: UserRegisterRequest): Promise<number> {
+  const userId = (await myAxios.post("/user/register", data)) as number;
+  return userId;
+}
 
 /**
  * 用户登录
- * @param params
+ * 后端 BaseResponse<User>
+ * axios 返回 CurrentUser
  */
-export const userLogin = async (params: any) => {
-  return myAxios.request({
-    url: "/api/user/login",
-    method: "POST",
-    data: params,
-  });
-};
+export async function userLogin(data: UserLoginRequest): Promise<CurrentUser> {
+  const user = (await myAxios.post("/user/login", data)) as CurrentUser;
+  return user;
+}
 
 /**
  * 用户注销
- * @param params
+ * 后端 BaseResponse<Integer>
+ * axios 返回 number
  */
-export const userLogout = async (params: any) => {
-  return myAxios.request({
-    url: "/api/user/logout",
-    method: "POST",
-    data: params,
-  });
-};
+export async function userLogout(): Promise<number> {
+  const result = (await myAxios.post("/user/logout")) as number;
+  return result;
+}
 
 /**
  * 获取当前用户
  */
 export const getCurrentUser = async () => {
   return myAxios.request({
-    url: "/api/user/current",
+    url: "/user/current", // removed /api
     method: "GET",
   });
 };
 
 /**
- * 获取用户列表
- * @param username
+ * 管理员搜索用户
  */
-export const searchUsers = async (username: any) => {
-  return myAxios.request({
-    url: "/api/user/search",
-    method: "GET",
-    params: {
-      username,
-    },
-  });
-};
+export async function searchUsers(username: string): Promise<CurrentUser[]> {
+  const list = (await myAxios.get("/user/search", {
+    params: { username },
+  })) as CurrentUser[];
+  return list;
+}
 
 /**
- * 删除用户
- * @param id
+ * 管理员删除用户
  */
-export const deleteUser = async (id: string) => {
-  return myAxios.request({
-    url: "/api/user/delete",
-    method: "POST",
-    data: id,
-    // 关键点：要传递 JSON 格式的值
-    headers: {
-      "Content-Type": "application/json",
-    },
-  });
-};
+export async function deleteUser(id: number): Promise<boolean> {
+  const ok = (await myAxios.post("/user/delete", null, {
+    params: { id },
+  })) as boolean;
+  return ok;
+}

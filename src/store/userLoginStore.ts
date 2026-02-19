@@ -8,39 +8,42 @@ export interface CurrentUser {
   userAccount?: string;
   username?: string;
   avatarUrl?: string;
-  userRole?: string;
+  userRole?: number;
   createTime?: string;
 }
 
+// 默认未登录用户
+const defaultUser: CurrentUser = {
+  id: 0,
+  username: "未登录",
+  userAccount: "",
+  avatarUrl: "",
+  userRole: 0,
+  createTime: "",
+};
+
 //AI 优化
 export const useLoginUserStore = defineStore("loginUser", () => {
-  // 初始化 loginUser，避免 undefined 报错
-  const loginUser = ref<CurrentUser>({
-    id: 0,
-    username: "未登录",
-    userAccount: "",
-    avatarUrl: "",
-    userRole: "",
-    createTime: "",
-  });
+  // loginUser 保证从不为 undefined
+  const loginUser = ref<CurrentUser>(defaultUser);
 
-  // 请求当前登录用户信息
+  /**
+   * 请求当前登录用户
+   * axios 已经由 request.ts 解包，返回的就是 User 对象
+   */
   async function fetchLoginUser() {
-    const res = await getCurrentUser();
-    if (res.data.code === 0 && res.data.data) {
-      loginUser.value = res.data.data;
-    } else {
-      // 若接口失败，模拟一个默认用户（避免 UI 报错）
-      setTimeout(() => {
-        loginUser.value = {
-          username: "测试用户",
-          id: 1,
-          userAccount: "test_user",
-          avatarUrl: "",
-          userRole: "test",
-          createTime: "",
-        };
-      }, 3000);
+    try {
+      // ⭐ 强制把 getCurrentUser() 的返回值视为 CurrentUser
+      const user = (await getCurrentUser()) as unknown as CurrentUser;
+
+      if (user && user.id && user.id > 0) {
+        loginUser.value = user;
+      } else {
+        loginUser.value = defaultUser;
+      }
+    } catch (e) {
+      console.error("fetchLoginUser error", e);
+      loginUser.value = defaultUser;
     }
   }
 
