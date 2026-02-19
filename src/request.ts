@@ -1,13 +1,10 @@
 import axios from "axios";
 import { message } from "ant-design-vue";
 
-// 1. 从环境变量读取后端地址（Vue CLI 用 process.env）
-const BASE_API = process.env.VUE_APP_BASE_API;
-
-// 2. 创建 axios 实例
+// 统一：线上/本地都使用相对路径，通过 Nginx / 本地代理转发到后端
 const myAxios = axios.create({
-  baseURL: BASE_API,
-  withCredentials: true, // 让 cookie 跟随请求
+  baseURL: "/api",
+  withCredentials: true,
   timeout: 10000,
 });
 
